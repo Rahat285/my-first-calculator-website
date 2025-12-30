@@ -32,11 +32,11 @@ function handleSymbol(symbol){
             if(buffer.length ===1){
                 buffer = '0';
             }else{
-                buffer = buffer.toString(0, buffer.length - 1);
+                buffer = buffer.substring(0, buffer.length - 1);
             }
             break;
         case '+':
-        case '-':
+        case '−':
         case '×':
         case '÷':
             handleMath(symbol);
@@ -63,7 +63,7 @@ function handleMath(symbol){
 function flushOperation(intBuffer){
     if(previousOpertator === '+'){
         runningTotal += intBuffer;
-    }else if(previousOpertator === '-'){
+    }else if(previousOpertator === '−'){
         runningTotal -= intBuffer;
     }else if(previousOpertator === '×'){
         runningTotal *= intBuffer;
